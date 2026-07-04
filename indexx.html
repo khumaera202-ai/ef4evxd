@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIRTHDAY! ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== STYLE UTAMA (UNTUK LAPTOP) ==================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e3f2fd; 
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1000px; 
+            min-height: 550px;  
+            background-color: #ffffff;
+            position: relative;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 40px 30px 100px 30px; /* Ditambah padding bawah agar tombol next aman di laptop */
+            transition: all 0.5s ease-in-out;
+            z-index: 5;
+        }
+
+        .slide-container.active {
+            display: flex;
+            animation: fadin 0.8s ease-in-out;
+        }
+
+        @keyframes fadin {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.5rem; 
+            color: #1565c0; 
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 3.5rem; }
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #555;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .btn-next {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 35px;
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.4);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .btn-next:hover {
+            background-color: #1565c0;
+            transform: translateY(-3px);
+        }
+
+        /* STYLE PARTIKEL HUJAN CONFETTI/EMOJI */
+        .confetti {
+            position: absolute;
+            top: -20px;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* S2: FOTO GRID */
+        .grid-foto {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+
+        .frame-polaroid {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: 0.3s;
+            max-width: 220px;
+            width: 100%;
+        }
+        .frame-polaroid:nth-child(2) { transform: rotate(3deg); }
+        .frame-polaroid:hover { transform: rotate(0deg) scale(1.05); }
+        
+        .frame-polaroid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        /* S3: SPLIT */
+        .split-content {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .split-content {
+                flex-direction: row; 
+                padding: 0 40px;
+                gap: 50px;
+            }
+        }
+
+        .text-left {
+            flex: 1;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .text-left { text-align: left; }
+            .text-left h1 { text-align: left; font-size: 2.8rem; }
+            .text-left p { text-align: left; font-size: 1.1rem; }
+        }
+
+        .surat-terimakasih {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: #333;
+            background: #fffde7;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.3;
+        }
+        
+        @media (min-width: 768px) {
+            .surat-terimakasih { font-size: 2rem; padding: 30px; }
+        }
+
+        .foto-akhir-container {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .foto-akhir {
+            max-width: 150px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 5px solid white;
+            animation: fadeInPhoto 1s ease-in-out;
+        }
+        
+        @media (min-width: 768px) {
+            .foto-akhir { max-width: 200px; }
+        }
+
+        @keyframes fadeInPhoto {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ======================================================== */
+        /* PERBAIKAN RESPONSIVE: KHUSUS TAMPILAN LAYAR HP           */
+        /* ======================================================== */
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto !important; 
+                padding: 15px 10px !important;
+            }
+
+            /* Perbaikan Background Slide 1 agar tidak naik berantakan di HP */
+            #slide1 {
+                background-size: 100% 100% !important; /* Menjaga pola gambar tetap di porsinya */
+            }
+
+            .slide-container {
+                width: 100% !important;
+                height: auto !important; 
+                min-height: 520px !important;
+                overflow: visible !important; 
+                padding: 50px 20px 140px 20px !important; /* Memberikan ruang ekstra besar di bawah untuk tombol */
+                border-radius: 20px !important;
+                justify-content: center !important; 
+            }
+
+            h1 {
+                font-size: 1.7rem !important;
+                margin-bottom: 25px !important;
+            }
+
+            p {
+                font-size: 0.88rem !important;
+                line-height: 1.5 !important;
+            }
+
+            /* Menyesuaikan grid foto di HP agar rapi vertikal */
+            .grid-foto {
+                flex-direction: column !important;
+                gap: 15px !important;
+                margin-top: 15px !important;
+                width: 100% !important;
+            }
+
+            .frame-polaroid {
+                padding: 8px 8px 20px 8px !important;
+                max-width: 170px !important;
+                margin: 0 auto !important; 
+            }
+
+            .frame-polaroid img {
+                height: 140px !important; 
+            }
+
+            .split-content { gap: 25px !important; }
+            .text-left h1 { font-size: 1.5rem !important; }
+            .single-photo .frame-polaroid { max-width: 155px !important; }
+            .foto-akhir { max-width: 120px !important; }
+            
+            .surat-terimakasih {
+                font-size: 1.2rem !important;
+                padding: 15px !important;
+                width: 100% !important;
+            }
+
+            /* Menjaga tombol Next tetap presisi di bawah container putih */
+            .btn-next {
+                position: absolute !important;
+                bottom: 35px !important;
+                right: 50%;
+                transform: translateX(50%) !important; /* Mengunci tombol pas di tengah bawah layar HP */
+                padding: 12px 45px !important;
+                font-size: 1rem !important;
+                width: fit-content !important;
+            }
+            .btn-next:hover {
+                transform: translateX(50%) translateY(-3px) !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container active" id="slide1" style="background: url('bck1.jpg') no-repeat center center; background-size: cover;">
+        <h1>Happy Birthday Euisss! 🎉</h1>
+        <button class="btn-next" onclick="pindahSlide(2)"> next ➔</button>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h1>The Moment 📸</h1>
+        <p>foto ini lucu, jadi aku masukin sini</p>
+        <div class="grid-foto">
+            <div class="frame-polaroid">
+                <img src="ftbrg1.jpeg" alt="Foto Memori 1">
+                <p style="font-size: 0.9rem; margin-top: 10px;">gemessss! ✨</p>
+            </div>
+            <div class="frame-polaroid">
+                <img src="ftbrng2.jpeg" alt="Foto Memori 2">
+                <p style="font-size: 0.9rem; margin-top: 10px;"> lucu aja sih...</p>
+            </div>
+            <div class="frame-polaroid">
+                <img src="ftbrg3.jpeg" alt="Foto Memori 3">
+                <p style="font-size: 0.9rem; margin-top: 10px;"> frist fotostudio gsi? ✨</p>
+            </div>
+        </div>
+        <button class="btn-next" onclick="pindahSlide(3)"> next ➔</button>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <div class="split-content">
+            <div class="text-left">
+                <h1>Happy Birthday Isssss!</h1>
+                <p>selamat ulang tahun yya, semoga hal baik selalu beriringan sama kamu, semoga semesta senantiasa berpihak ke kamu,
+                    semoga jalan untuk mencapai masa depan yang cerah dipermudahkan, terus tumbuh, terus melangkah dan berbahagia, 
+                    aku selalu bangga atas setiap proses yang sudah kamu lalui, happy bday, i will always support u from afar🤍</p>
+            </div>
+            <div class="single-photo">
+                <div class="frame-polaroid" style="transform: rotate(2deg);">
+                    <img src="ftis1.jpeg" alt="😶‍🌫️">
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Wish you all the best!</p>
+                </div>
+            </div>
+        </div>
+        <button class="btn-next" onclick="pindahSlide(4)"> next ➔</button>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <div class="foto-akhir-container">
+            <img src="ftis2.jpeg" alt="!!" class="foto-akhir">
+        </div>
+        <div class="surat-terimakasih">
+            serta mulia panjang umur nya,panjang juga tenangnya.<br>
+            semoga di usia yang baru, hal-hal baik datang dengan langkah yang pelan tapi
+            menetap semoga hatimu tetap lembut, tetap kuat melewati banyak hal, dan tetap 
+            menjadi rumah yang nyaman untuk dirimu sendiri. Terimakasih sudah bertahan sejauh ini,
+            meski dunia kadang tidak selalu ramah. Semoga semesta selalu menjaga langkahmu, 
+            dipertemukan dengan orang-orang yang tulus, dijauhkan dari kecewa yang terlalu 
+            dalam, dan diberi lebih banyak hari untuk merasa cukup dan dicintai. Karena beberapa
+            orang hadir bukan hanya untuk singgah, tapi untuk membuat dunia terasa sedikit lebih hangat. 
+            Dan semoga, kamu selalu menjadi salah satunya 
+            <br>
+            Jangan bosen yh berteman sama aku ya!
+        </div>
+        <p style="margin-top: 20px; font-weight: bold; color: #1e88e5;">- it's your special day!! -</p>
+        <button class="btn-next" onclick="pindahSlide(1)"> selesai ↺</button>
+    </div>
+
+    <audio id="musik" src="bday.mpeg" loop></audio>
+
+    <script>
+        function pindahSlide(nomorSlide) {
+            const musik = document.getElementById('musik');
+            if (musik) {
+                musik.play().catch(error => {
+                    console.log("Musik terhambat kebijakan browser.");
+                });
+            }
+
+            for (let i = 0; i < 15; i++) {
+                buatConfetti();
+            }
+
+            const semuaSlide = document.querySelectorAll('.slide-container');
+            semuaSlide.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            const slideTujuan = document.getElementById('slide' + nomorSlide);
+            if(slideTujuan) {
+                slideTujuan.classList.add('active');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        const emojipartikel = ['✨', '🎈', '🎉', '🌸', '🤍'];
+        
+        function buatConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.innerText = emojipartikel[Math.floor(Math.random() * emojipartikel.length)];
+            
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+            confetti.style.fontSize = Math.random() * 15 + 15 + 'px';
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+
+        setInterval(buatConfetti, 400);
+    </script>
+</body>
+</html>
